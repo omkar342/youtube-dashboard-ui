@@ -17,22 +17,22 @@ const Dashboard = () => {
     // If null, show a selector or list of recent videos.
 
     return (
-        <div className="min-h-screen bg-gray-50 flex flex-col">
+        <div className="min-h-screen bg-dark-900 flex flex-col">
             {/* Header */}
-            <header className="bg-white shadow-sm sticky top-0 z-10">
+            <header className="bg-dark-800 shadow-sm sticky top-0 z-10 border-b border-dark-700">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
-                    <h1 className="text-xl font-bold text-gray-800 flex items-center gap-2">
-                        <span className="text-red-600">YouTube</span> Companion
+                    <h1 className="text-xl font-bold text-white flex items-center gap-2">
+                        <span className="text-primary">YouTube</span> Companion
                     </h1>
                     <div className="flex items-center gap-4">
                         <DirectUpload />
                         <div className="flex items-center gap-2">
                             {user?.picture && <img src={user.picture} alt={user.name} className="w-8 h-8 rounded-full" />}
-                            <span className="text-sm font-medium text-gray-700 hidden sm:block">{user?.name}</span>
+                            <span className="text-sm font-medium text-gray-300 hidden sm:block">{user?.name}</span>
                         </div>
                         <button 
                             onClick={logout}
-                            className="text-gray-500 hover:text-gray-700 text-sm"
+                            className="text-gray-400 hover:text-white text-sm"
                         >
                             Logout
                         </button>
@@ -49,7 +49,7 @@ const Dashboard = () => {
                     <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
                         {/* Left Column: Video Info & Edit */}
                         <div className="lg:col-span-2 space-y-6">
-                            <button onClick={() => setSelectedVideoId(null)} className="text-blue-600 hover:underline mb-2">&larr; Back to Videos</button>
+                            <button onClick={() => setSelectedVideoId(null)} className="text-primary hover:underline mb-2">&larr; Back to Videos</button>
                             <VideoDetails videoId={selectedVideoId} />
                             <CommentSection videoId={selectedVideoId} />
                         </div>
@@ -116,7 +116,7 @@ const VideoSelector = ({ onSelect }) => {
                 {videos.map(video => (
                     <div 
                         key={video.snippet.resourceId.videoId} 
-                        className="bg-white rounded-lg shadow hover:shadow-md transition cursor-pointer p-4 group"
+                        className="bg-dark-800 rounded-lg shadow hover:shadow-md transition cursor-pointer p-4 group border border-dark-700"
                         onClick={() => onSelect(video.snippet.resourceId.videoId)}
                     >
                         <img 
@@ -124,7 +124,7 @@ const VideoSelector = ({ onSelect }) => {
                             alt={video.snippet.title} 
                             className="w-full h-40 object-cover rounded-md mb-3"
                         />
-                        <h3 className="font-semibold text-gray-800 group-hover:text-blue-600 line-clamp-2">{video.snippet.title}</h3>
+                        <h3 className="font-semibold text-white group-hover:text-primary line-clamp-2">{video.snippet.title}</h3>
                         <p className="text-gray-500 text-xs mt-2">{new Date(video.snippet.publishedAt).toLocaleDateString()}</p>
                     </div>
                 ))}
